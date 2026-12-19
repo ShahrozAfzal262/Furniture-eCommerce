@@ -1,0 +1,37 @@
+.trust {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding-top: 26px;
+  padding-bottom: 26px;
+  background: #6b4a35;
+  color: #f4ebdf;
+}
+
+.trust__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.trust__item svg {
+  flex: none;
+  color: #e3b98f;
+}
+
+.trust__item strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.trust__item span {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+@media (max-width: 900px) {
+  .trust {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

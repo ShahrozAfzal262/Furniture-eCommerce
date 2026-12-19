@@ -1,0 +1,140 @@
+.pcard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pcard__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--card);
+  cursor: pointer;
+}
+
+.pcard__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pcard:hover .pcard__media img {
+  transform: scale(1.04);
+}
+
+.pcard__heart {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* "Quick view" and "Add to bag" slide up on hover */
+.pcard__actions {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.pcard:hover .pcard__actions,
+.pcard__actions:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+.pcard__actions button {
+  padding: 9px 6px;
+  border: none;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.pcard__quick {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.pcard__quick:hover {
+  background: #fff;
+}
+
+.pcard__add {
+  background: var(--ink);
+  color: #fff !important;
+}
+
+.pcard__add:hover {
+  background: #3a2f27;
+}
+
+.pcard__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0 12px;
+}
+
+.pcard__small {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.pcard__info {
+  cursor: pointer;
+}
+
+.pcard__type {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.pcard__info h3 {
+  margin: 2px 0 2px;
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.pcard:hover .pcard__info h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.pcard__size {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.pcard__bottom {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.pcard__bottom strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* touch screens have no hover, so always show the buttons */
+@media (hover: none) {
+  .pcard__actions {
+    opacity: 1;
+    transform: none;
+  }
+}

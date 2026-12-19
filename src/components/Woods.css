@@ -1,0 +1,221 @@
+.woods {
+  padding-top: 90px;
+  padding-bottom: 90px;
+}
+
+.woods h2 {
+  margin: 12px 0 18px;
+  font-size: clamp(44px, 5.4vw, 76px);
+  line-height: 1;
+}
+
+.woods h2 em {
+  font-style: italic;
+  color: #6b4a35;
+}
+
+.woods__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--line);
+}
+
+.woods__bar p {
+  margin: 0;
+  font-size: 13.5px;
+}
+
+.woods__pick {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.woods__pick strong {
+  font-weight: 500;
+}
+
+/* ---------- panels ---------- */
+.woods__panels {
+  display: flex;
+  gap: 8px;
+  height: 560px;
+  margin-top: 26px;
+}
+
+.wpanel {
+  position: relative;
+  flex: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: center / cover;
+  color: #fff;
+  cursor: pointer;
+  transition: flex 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.3s;
+}
+
+.wpanel.is-on {
+  flex: 4.2;
+  cursor: default;
+}
+
+.wpanel:not(.is-on):hover {
+  filter: brightness(1.1);
+}
+
+/* darken the bottom so the white text reads */
+.wpanel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20, 14, 10, 0.6), transparent 45%);
+  pointer-events: none;
+}
+
+.wpanel > * {
+  z-index: 1;
+}
+
+.wpanel__num {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.wpanel__badge,
+.wpanel__plus {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px);
+  font-size: 11px;
+}
+
+.wpanel__badge {
+  padding: 5px 12px;
+}
+
+.wpanel__plus {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: 16px;
+}
+
+.wpanel__foot {
+  position: absolute;
+  left: 22px;
+  right: 16px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  animation: fade-up 0.6s ease 0.2s both;
+}
+
+.wpanel__name {
+  font-size: 30px;
+}
+
+.wpanel__line {
+  padding-left: 18px;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  font-style: italic;
+  font-size: 18px;
+  opacity: 0.85;
+}
+
+.wpanel__shop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.wpanel__shop span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+}
+
+.wpanel__side {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 12px;
+}
+
+.wpanel__dot {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+}
+
+.wpanel__vname {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (max-width: 800px) {
+  .woods__panels {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .wpanel {
+    min-height: 70px;
+  }
+
+  .wpanel.is-on {
+    min-height: 300px;
+  }
+
+  .wpanel__line {
+    display: none;
+  }
+
+  .wpanel__vname {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .wpanel__side {
+    flex-direction: row;
+  }
+}
+
+/* same photo detail, deepened to the colour of the wood */
+.wpanel--ash {
+  background-color: #94735b;
+  background-blend-mode: multiply;
+}
+
+.wpanel--walnut {
+  background-color: #8d6a58;
+  background-blend-mode: multiply;
+}

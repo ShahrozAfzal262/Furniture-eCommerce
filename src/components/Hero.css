@@ -1,0 +1,232 @@
+/* The section is tall; the stage sticks while you scroll through it */
+.story {
+  position: relative;
+  height: 300vh;
+}
+
+.story__stage {
+  position: sticky;
+  top: var(--nav-h); /* sticks just under the menu bar */
+  height: calc(100vh - var(--nav-h));
+  overflow: hidden;
+}
+
+/* ---------- headline ---------- */
+.story__intro {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  padding-top: 110px;
+  padding-bottom: 40px;
+  pointer-events: none;
+}
+
+.story__intro button {
+  pointer-events: auto;
+}
+
+.story__kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 22px;
+}
+
+.story__kicker span {
+  width: 40px;
+  height: 1px;
+  background: var(--muted);
+}
+
+.story__intro h1 {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: clamp(42px, 6.1vw, 98px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.story__indent {
+  padding-left: 0.95em;
+}
+
+.story__indent2 {
+  padding-left: 0.3em;
+}
+
+.story__intro h1 em {
+  font-style: italic;
+}
+
+.story__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.story__bottom p {
+  max-width: 300px;
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.story__cue {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.story__cue span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-family: var(--sans);
+  font-size: 15px;
+  color: var(--ink);
+  animation: bob 2.2s ease-in-out infinite;
+}
+
+/* ---------- arch doorway + room ---------- */
+.story__arch {
+  position: absolute;
+  inset: 0;
+  will-change: clip-path;
+}
+
+.story__room {
+  position: absolute;
+}
+
+.story__room > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story__heading {
+  position: absolute;
+  top: 14%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+.story__heading h2 {
+  margin: 0;
+  font-size: clamp(34px, 4.4vw, 62px);
+  line-height: 1.02;
+}
+
+.story__heading h2 em {
+  font-style: italic;
+}
+
+.story__heading p {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: #4a4038;
+}
+
+/* ---------- floating furniture ---------- */
+.float {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  will-change: left, top, transform, opacity;
+}
+
+.float img {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 18px 40px rgba(31, 26, 22, 0.14);
+  animation: float 6s ease-in-out infinite;
+}
+
+/* ---------- price tags ---------- */
+.spot {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px 6px 7px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 18px rgba(31, 26, 22, 0.16);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.spot:hover {
+  background: #fff;
+}
+
+.spot__dot {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.spot__dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2s ease-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 800px) {
+  .story__stage {
+    height: 100vh;
+  }
+
+  .story__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .float {
+    width: 18% !important;
+  }
+}

@@ -1,0 +1,143 @@
+.hrooms {
+  position: relative;
+}
+
+.hrooms__stage {
+  position: sticky;
+  top: var(--nav-h); /* sticks just under the menu bar */
+  height: calc(100vh - var(--nav-h));
+  overflow: hidden;
+}
+
+.hrooms__track {
+  display: flex;
+  height: 100%;
+  will-change: transform;
+}
+
+.hroom {
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
+}
+
+.hroom__count {
+  position: absolute;
+  top: 90px;
+  left: clamp(20px, 4vw, 56px);
+}
+
+.hroom--flip .hroom__count {
+  left: auto;
+  right: 34%;
+}
+
+.hroom__word {
+  position: absolute;
+  top: 50%;
+  left: clamp(20px, 4vw, 56px);
+  margin: 0;
+  translate: 0 -50%;
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: clamp(64px, 9vw, 140px);
+  letter-spacing: -0.05em;
+  line-height: 1;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.hroom--flip .hroom__word {
+  left: 64%;
+}
+
+/* big photo top-right, small photo overlapping its bottom-left */
+.hroom__pics {
+  position: absolute;
+  top: 90px;
+  bottom: 40px;
+  right: clamp(20px, 4vw, 56px);
+  width: 50%;
+  will-change: transform;
+}
+
+.hroom--flip .hroom__pics {
+  right: auto;
+  left: 18%;
+  width: 42%;
+}
+
+.hroom__big {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 72%;
+  height: 72%;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.hroom__small {
+  position: absolute;
+  left: 8%;
+  bottom: 0;
+  width: 36%;
+  height: 46%;
+  border: 4px solid var(--bg);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.hroom--flip .hroom__big {
+  right: auto;
+  left: 14%;
+  width: 86%;
+  height: 80%;
+}
+
+.hroom--flip .hroom__small {
+  left: 0;
+}
+
+.hroom__pics img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hroom__shop {
+  position: absolute;
+  left: clamp(20px, 4vw, 56px);
+  bottom: 40px;
+}
+
+.hroom--flip .hroom__shop {
+  left: 64%;
+}
+
+@media (max-width: 800px) {
+  .hroom__word,
+  .hroom--flip .hroom__word {
+    top: 140px;
+    left: clamp(20px, 4vw, 56px);
+    translate: none;
+  }
+
+  .hroom__pics,
+  .hroom--flip .hroom__pics {
+    top: 280px;
+    left: clamp(20px, 4vw, 56px);
+    right: clamp(20px, 4vw, 56px);
+    width: auto;
+    bottom: 110px;
+  }
+
+  .hroom--flip .hroom__count {
+    right: auto;
+    left: clamp(20px, 4vw, 56px);
+  }
+
+  .hroom--flip .hroom__shop {
+    left: clamp(20px, 4vw, 56px);
+  }
+}
